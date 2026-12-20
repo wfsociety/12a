@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>...</title>
+<meta name="claude:search" content="Минималистичная страница-загадка для квеста в стиле Cicada 3301. Синий ретро-терминал, пиксельный шрифт, поле для ввода пароля. После верного пароля открывается следующий этап.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a1fa8;
+  --blue:#0a1fa8;
+  --blue-dark:#081688;
+  --text:#6fe0ff;
+  --dim:#4aa8d8;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1fa8}}
+:root[data-theme="dark"]{--bg:#0a1fa8}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:"VT323","Courier New",monospace;
+  font-size:20px;
+  display:flex;align-items:flex-start;justify-content:flex-start;
+  overflow:hidden;
+}
+.screen{
+  position:relative;
+  width:100%;
+  height:100%;
+  background:transparent;
+  padding:28px 32px;
+  display:flex;flex-direction:column;justify-content:flex-start;
+}
+.scan{
+  position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px);
+}
+.line{display:flex;align-items:center;gap:.6em;flex-wrap:wrap;letter-spacing:.04em;position:relative;z-index:1}
+input{
+  flex:1;min-width:120px;
+  background:transparent;border:0;outline:0;
+  color:var(--text);font:inherit;letter-spacing:.2em;
+  caret-color:transparent;padding:0;
+}
+.cursor{display:inline-block;width:.6em;height:1em;background:var(--text);animation:blink 1s steps(1) infinite;margin-left:-.4em}
+@keyframes blink{50%{opacity:0}}
+.hide{display:none!important}
+.ok{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction:column}
+.art{flex:1;min-height:0;overflow:hidden;margin-top:14px;display:flex;align-items:center;justify-content:center}
+.art pre{margin:0;font-family:"Courier New",ui-monospace,monospace;line-height:1;white-space:pre;color:var(--text);font-size:10px}
+.ok p{margin:.2em 0}
+.ok a{color:#fff;text-decoration:underline;word-break:break-all}
+.ok a:hover{background:var(--text);color:var(--blue)}
+.shake{animation:shake .35s}
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-10px) skewX(4deg)}
+  40%{transform:translateX(12px)}
+  60%{transform:translateX(-6px) skewX(-3deg)}
+  80%{transform:translateX(6px)}
+}
+@media (max-width:600px){body{font-size:17px}.screen{padding:20px 16px}}
+</style>
+</head>
+<body>
+<main class="screen" id="screen">
+  <div class="scan"></div>
+  <div id="gate" class="line">
+    <label for="pw">Введите пароль:</label>
+    <input id="pw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
+    <span class="cursor" aria-hidden="true"></span>
+  </div>
+  <div id="ok" class="ok hide">
+    <p id="msg">Вы прошли новый этап.</p>
+    <p><a id="next" href="#" rel="noopener">...</a></p>
+    <div class="art" id="art"><pre id="asc">                  .-+*#%%%%%%##*+=-:.               ........
+                :+#%@@@@@@@@@@@@@@@@@@%%%%%#%%%%%%%%%%%%@@@@@%%%%%%###*********++++=====--::.
+             .=#@@@@@@@@@@@@@@@@@@@@@@@%%%%%%#####***********####*****++*****##%%%%%@@@@@@#**+.
+           -+*#%%######******++++++++++++++++++++++++++*****########%######******++++++*##%@@+
+         -++*++++*****+**+*****###%%%%@@@@@@@@@@@@@%%%%%%%%%#%#%%#%%%%%%%@@@@@@@@@*++++++%@@@+
+       =##%%%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%%%%#####%%%%%@@@@@@@@@@@@%%%#%@@@%#%#+++*+#@@@*.
+     -#@@@@@@@@@@@@@@@@@@@@@@@@@%%%%%%%#%%%%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%###%@@@%*++++%@@#:
+   :*@@@@@@@@@@%%%%%####%#%%%%%%%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%#@@@@@#++*+*@@#:
+  -*##########%%%%%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#%@@@@*+++*@@%:
+-*#%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%#@@@%*+++@@%:
+.=%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%#@@@%*++%@%-
+ :%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*@@@@%*+*@@-
+ -%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*%@@@@@#**%%=
+ -%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*@@@@@@*####+.
+ =@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%#*****##%%@@@@@@@@@@@@@@@@@@@@@@*%@@@@@+#%###:
+:*#%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%#*=--:::::::--=+*%@@@@@@@@@@@@@@@@@@@*@@@@%+#%##%-
+.+---+*#%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#+=-:::----------:::-=+*###%%%##**+++*#%##@@@%#%%##@=
+:+:-::::-+#%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#=::------------------:::::-----::::::::==+*%@######@*
+-+:-----:::---=++**####*****++===--*%@@%#*=:----------------------:::::::::-------::-=#%***#@@@*
+==:---------:::::::::::::::::::::::-=+=--::----------------:::::---========-:--------==#*++%@@@#
+-=:------------------:::::----------::::-------------------==+++=----------+=:------:-=#*+#@@@@#
+:-:---------:::-------=++**+:----------------------------:-#####-          ==:------:-#*+**+**##
+:-:---::::----------::*####+-----------------------------:=#####=          =-:------:=*+*+:::::=
+:=:----===---::.     .*####+------------------------------*#####=          ==:------:=*+*+:---:=
+-=:-----+-           :*####+----------------------------:=######+          -=:------:=*+*=:---:=
+--:---::+.           :*####+----------------------------:+######*.         =-:------:=*+*=:----=
+=-:-----+.           -*####+-----------------------------*######*:        :=:-------:+*+*-:----=
+--:---:-+            -*####=---------------------------:-*######*:        =-:--------+*+*----:-=
+.=:---:==            =#####=:--------------------------:=#######*:       -+:--------:=**+:---:==
+.+:---:==            =#####=:--------------------------:+#######*:       ==:------:-+*+*=:---:=-
+ =:---:==        ... =#####=:--------------------------:+#######*:       =-:---::-=**++*=:----+.
+ =----:-=            =#####*-------------------::--------==============--+=:-::-=**++**+-:--:--
+ =-:--:=+:---========+++****-:-----------------==-:::---:::::::::-------===:--=+*+++*+=-:---:-.
+ =----:=++====--------::::::-----------------:*%%=-=-:----------------::::-=+++***+=-::-------
+.=:----::::::::::--------------------------:-*#%%%@@*------------::::--==++****++=--:------:--
+.=:----------------------------------------:+%@@@@@@#-:-----::::--==++++***++=-:-::--------:-.
+-=:----------------------:-:::-------------:+%@@@@@@#=::::---=+++*******+==-:::--------------
+=-----------------------:=#+=-::::::::::::-+#%@@@@@@%+-==+**********++=--::---:=----------:-:
+=-----------------------:=%@@@%*+======+*#@@%%@@@@@@%#********+++==--:::-----:-=:---------:-
+=------------------------:=%@@@*******%@@@@##%@@@@@@@%*****+=--:::::----------=------------=
+--:-----------------------:-=*##*###*#%%%*+-*%@@%%##*+==--::::--------------:==:-----::-----
+:=:-------------------------:::-=======--::-**+=---------------------------:=+:-::--------:
+:=:-----------------------------------------:::::::::::::::::::::::--------=+-:-----::.
+--:--------------:-----------:::::...                                   .:-+=---:.
+=-----------::-------:::.
+=------:--------:.
+=::--------:.
+:-----:.</pre></div>
+  </div>
+</main>
+<script>
+(function(){
+  var P={"s":"FmHLXbQw+aPrhjMPlE1jIA==","i":"cxY9B70tc1u6zdeK","d":"29SSh7GXkBqxxIv4fiK5XCytlJawjUEZMnZrCEcBB2HRItCMabmfbnEcxTOJnQ=="};
+  var pw=document.getElementById('pw'),screen=document.getElementById('screen'),
+      gate=document.getElementById('gate'),ok=document.getElementById('ok'),next=document.getElementById('next');
+  function b64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
+  async function unlock(pass){
+    var enc=new TextEncoder();
+    var km=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey']);
+    var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(P.s),iterations:150000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+    var buf=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(P.i)},key,b64(P.d));
+    return new TextDecoder().decode(buf);
+  }
+  function fit(){
+    var a=document.getElementById('art'),pre=document.getElementById('asc');
+    pre.style.fontSize='10px';
+    var r=pre.getBoundingClientRect();
+    var k=Math.min(a.clientWidth/r.width,a.clientHeight/r.height)*10;
+    pre.style.fontSize=Math.max(3,Math.floor(k*10)/10)+'px';
+  }
+  var started=false,done=false;
+  var CUR='\u2588';
+  function typeText(el,text,delay){
+    return new Promise(function(res){
+      var i=0;
+      (function step(){
+        el.textContent=text.slice(0,i)+(i<text.length?CUR:'');
+        if(i++<text.length)setTimeout(step,delay);else res();
+      })();
+    });
+  }
+  function typeArt(pre,text){
+    return new Promise(function(res){
+      var i=0,chunk=Math.max(20,Math.ceil(text.length/130));
+      (function step(){
+        i+=chunk;
+        pre.textContent=text.slice(0,i)+(i<text.length?CUR:'');
+        if(i<text.length)setTimeout(step,16);else{pre.textContent=text;res();}
+      })();
+    });
+  }
+  async function play(){
+    var msg=document.getElementById('msg'),pre=document.getElementById('asc');
+    var t1=msg.textContent,t2=next.textContent,art=pre.textContent;
+    fit();
+    var r=pre.getBoundingClientRect();
+    pre.style.width=r.width+'px';pre.style.height=r.height+'px';
+    msg.style.minHeight=msg.offsetHeight+'px';
+    next.parentNode.style.minHeight=next.parentNode.offsetHeight+'px';
+    msg.textContent='';next.textContent='';pre.textContent='';
+    await new Promise(function(r){setTimeout(r,400)});
+    await typeText(msg,t1,55);
+    await new Promise(function(r){setTimeout(r,300)});
+    await typeText(next,t2,22);
+    await new Promise(function(r){setTimeout(r,300)});
+    await typeArt(pre,art);
+    done=true;
+    msg.style.minHeight=next.parentNode.style.minHeight='';
+    pre.style.width=pre.style.height='';
+    fit();
+    window.addEventListener('resize',function(){pre.style.width=pre.style.height='';fit()});
+  }
+  function fail(){
+    screen.classList.remove('shake');void screen.offsetWidth;screen.classList.add('shake');
+    pw.value='';
+  }
+  pw.addEventListener('keydown',async function(e){
+    if(e.key!=='Enter')return;
+    var v=pw.value.trim();
+    if(!v)return;
+    try{
+      var link=await unlock(v);
+      if(started)return;started=true;
+      next.href=link;next.textContent=link;
+      gate.classList.add('hide');ok.classList.remove('hide');play();
+    }catch(err){fail()}
+  });
+  document.addEventListener('click',function(){pw.focus()});
+})();
+</script>
+</body>
+</html>
